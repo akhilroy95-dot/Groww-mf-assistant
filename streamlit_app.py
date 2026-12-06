@@ -5,14 +5,25 @@
 
 Run: streamlit run streamlit_app.py
 """
+from pathlib import Path
+
 import streamlit as st
+
+HERE = Path(__file__).resolve().parent
+PAGES = HERE / "app_pages"
 
 st.set_page_config(page_title="Groww Review Pulse", page_icon="📈", layout="centered",
                    initial_sidebar_state="collapsed")
 
+missing = [f for f in ("weekly_pulse.py", "faq_assistant.py") if not (PAGES / f).exists()]
+if missing:
+    st.error(f"Missing files in the repo: {', '.join('app_pages/' + m for m in missing)}. "
+             "Upload the whole app_pages folder to GitHub, then reboot the app.")
+    st.stop()
+
 nav = st.navigation(
-    [st.Page("app_pages/weekly_pulse.py", title="Weekly Pulse", icon="📈", default=True),
-     st.Page("app_pages/faq_assistant.py", title="FAQ Assistant", icon="📘")],
+    [st.Page(PAGES / "weekly_pulse.py", title="Weekly Pulse", icon="📈", default=True),
+     st.Page(PAGES / "faq_assistant.py", title="FAQ Assistant", icon="📘")],
     position="top",
 )
 nav.run()
