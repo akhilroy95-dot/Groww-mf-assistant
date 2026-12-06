@@ -19,3 +19,10 @@
 > The Milestone 4 brief asks for 15–25 URLs. Per this build's scope only the 5 pages above are scraped.
 > To reach 15–25, add more official pages (HDFC MF KIM/SID pages, SEBI/AMFI investor pages) to
 > `config.yaml → sources` and re-run `python run_pipeline.py`.
+
+## Milestone 5 — review source
+| # | Used for | URL |
+|---|---|---|
+| 9 | Public user reviews (fetched by `scripts/fetch_reviews.py`) | https://play.google.com/store/apps/details?id=com.nextbillion.groww |
+
+Fee explainer links come from the indexed official pages above (Groww scheme pages). Fallbacks are #6 and #7.

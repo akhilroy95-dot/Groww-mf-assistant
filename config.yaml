@@ -117,3 +117,49 @@ examples:
   - "What is the expense ratio of HDFC Mid Cap Fund?"
   - "What is the lock-in period for HDFC ELSS Tax Saver?"
   - "What is the exit load of HDFC Flexi Cap Fund?"
+
+# ---------------------------------------------------------------
+# Milestone 5 — Review Intelligence → Weekly Pulse → Fee Explainer → MCP (approval-gated)
+# ---------------------------------------------------------------
+reviews:
+  app_id: com.nextbillion.groww         # Google Play package of the Groww app
+  lang: en
+  country: in
+  window_weeks: 10                      # 8–12
+  max_reviews: 3000
+  raw_csv: data/reviews/00_raw.csv      # written by scripts/fetch_reviews.py
+  dir: data/reviews
+  min_words: 4
+  max_themes: 5
+  top_themes: 3
+  quotes: 3
+  quote_words: [8, 45]
+  fee_min_mentions: 3
+  fee_keywords:
+    exit load: [exit load, exit charge, exit fee, redemption charge, redeem charge, charged on redemption, deducted on redemption, early redemption]
+    expense ratio: [expense ratio, ter, expense charge, fund management charge]
+    stamp duty: [stamp duty]
+    brokerage: [brokerage]
+    dp charges: [dp charge, dp charges, depository charge, demat charge]
+    amc charges: [amc charge, annual maintenance]
+    gst: [gst]
+  generic_fee_words: [charge, charged, charges, fee, fees, deducted, deduction, cut, less amount, hidden, extra money, commission]
+
+pulse:
+  out_dir: outputs
+  max_words: 250
+  actions: 3
+  explainer_max_bullets: 6
+  explainer_sources: 2
+  official_fallback_links:              # used only if retrieval returns < 2 distinct official URLs
+    - https://www.amfiindia.com/investor
+    - https://www.hdfcfund.com/investor-services/factsheets
+
+mcp:
+  require_approval: true                # cannot be disabled
+  doc_backend: local                    # local (notes_log.md) — google_docs / notion: see README
+  email_backend: local                  # local (email_draft_<date>.md + .eml) — gmail: see README
+  notes_md: outputs/notes_log.md
+  notes_jsonl: outputs/notes_log.jsonl
+  email_to: ""                          # optional; draft only, never sent
+  token_ttl_minutes: 15

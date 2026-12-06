@@ -524,3 +524,13 @@ flowchart LR
 - Design is generated in Google Stitch from the prompt in `docs/stitch_prompt.md` and exported as `stitch_hdfc_fund_facts_assistant.zip`.
 - The export (HTML + Tailwind/CSS + assets) is unpacked into `public/`, keeping the **API contract and element hooks** of the interim UI (`/api/meta`, `/api/ask`, answer-card fields).
 - No backend change is needed. A UI change is only a commit to `public/`.
+
+---
+
+## 18. Milestone 5 as built (supersedes details in §6–§7 where they differ)
+- **Modules:** `m5_pulse/` (r1_clean, r2_embed, r3_cluster, r4_insights, g1_pulse, g2_explainer, approval, mcp_client, run_pipeline) and `mcp_server/server.py`.
+- **Clustering:** numpy k-means (k-means++ init, cosine), k ∈ 3..min(5, n/5) chosen by silhouette. No scikit-learn dependency.
+- **LLM optional:** every LLM step has a validated fallback (keyword theme names, rule-based fee detection, template pulse, fact-chunk explainer bullets), so the workflow runs without an API key.
+- **MCP transport:** stdio. The client starts the server as a subprocess per approval and passes a per-session `MCP_APPROVAL_SECRET`. The server verifies an HMAC-signed token with per-action payload hashes and a 15-minute expiry.
+- **Backends:** `local` (notes_log.md/.jsonl and email_draft .md/.eml with `X-Unsent: 1`). Google Docs, Notion and Gmail are pluggable behind the same tool contract.
+- **Hosting:** Milestone 5 runs locally or on Streamlit (`pages/2_Weekly_Pulse.py`). It isn't part of the Vercel function, because it starts an MCP subprocess and writes files.

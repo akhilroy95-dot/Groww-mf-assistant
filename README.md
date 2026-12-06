@@ -82,5 +82,20 @@ Refresh the data locally (`python run_pipeline.py`), then commit and push to red
 `tests/fixtures/html/` holds reconstructed snapshots of the 5 pages, so the pipeline runs where groww.in can't be reached:
 `python run_pipeline.py --offline tests/fixtures/html`. Use the live scrape for the real corpus.
 
+## Milestone 5 — Weekly Pulse + Fee Explainer (approval-gated MCP)
+```bash
+python scripts/fetch_reviews.py           # real Play Store reviews, last 10 weeks → data/reviews/00_raw.csv
+python -m m5_pulse.run_pipeline           # themes → pulse → fee explainer → asks for approval → MCP actions
+streamlit run streamlit_app.py            # open the "Weekly Pulse" page in the sidebar
+```
+- **Where MCP approval happens:**
+  - UI: the *Approval & MCP actions* tab (Approve both / doc only / draft only / Reject)
+  - CLI: the prompt at the end of `m5_pulse/run_pipeline.py`
+  - Enforced inside the MCP tools by `m5_pulse/approval.verify_token()`. Each token is signed, expires, and is bound to the exact payload.
+- **MCP tools** (`mcp_server/server.py`, stdio): `append_to_doc` → `outputs/notes_log.md`; `create_email_draft` → `outputs/email_draft_*.md` + `.eml` (draft, never sent). There is no send tool.
+- **Fee issue identified from reviews:** filled in by the run. See `data/reviews/04_insights.json → fee_issue` (on the synthetic test data it's *Exit load*).
+- **Outputs:** `outputs/weekly_pulse_<date>.md`, `outputs/fee_explainer_<date>.md`, `outputs/notes_log.md`, `outputs/email_draft_*`, `runs/<run_id>.json`.
+- Format examples from synthetic data are in `docs/m5_example_synthetic/` (not deliverables).
+
 ## Docs
 `PRD.md` · `architecture.md` (§17 hosting) · `implementation.md` · `docs/sources.md` · `docs/sample_qa.md` · `docs/disclaimer.md` · `docs/stitch_prompt.md`

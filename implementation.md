@@ -259,3 +259,49 @@ Also included: `docs/sample_qa.md` (8 sample queries with answers and links) gen
 
 5. Deploy. After that, every push to `main` redeploys automatically.
 6. Check `/api/health` (returns `chunks_in_db`), `/api/meta`, then the UI.
+
+---
+
+# Milestone 5 — Review → Weekly Pulse → Fee Explainer → MCP (approval-gated)
+
+Package `m5_pulse/` + MCP server `mcp_server/`. Settings live in `config.yaml` → `reviews`, `pulse`, `mcp`. Every stage writes a file to `data/reviews/` or `outputs/`.
+
+| # | Stage | File | Output |
+|---|---|---|---|
+| 13 | Fetch reviews (your PC) | `scripts/fetch_reviews.py` | `data/reviews/00_raw.csv` (Play Store, last 10 weeks) |
+| 14 | R1 Clean | `m5_pulse/r1_clean.py` | `01_clean.csv`, `01_clean_stats.json` (window, dedupe, <4 words dropped, PII masked) |
+| 15 | R2 Embed | `m5_pulse/r2_embed.py` | `02_embeddings.npy` (same MiniLM as the RAG) |
+| 16 | R3 Cluster | `m5_pulse/r3_cluster.py` | `03_themes.json`: k-means, k ∈ 3..5 by silhouette; LLM names themes (fallback: keyword majority vote) |
+| 17 | R4 Insights | `m5_pulse/r4_insights.py` | `04_insights.json`: top 3 by `count × (1 + %negative)`, 3 verbatim quotes, fee issue (LLM or keyword rules, ≥3 mentions) |
+| 18 | G1 Pulse | `m5_pulse/g1_pulse.py` | `outputs/weekly_pulse_<date>.md`: 4 fixed sections, ≤250 words, 3 actions; LLM draft validated, else template |
+| 19 | G2 Fee explainer | `m5_pulse/g2_explainer.py` | `05_fee_retrieval.json`, `outputs/fee_explainer_<date>.md`: ChromaDB retrieval for the detected fee, ≤6 grounded bullets, 2 official links, "Last checked" |
+| 20 | Approval gate | `m5_pulse/approval.py` | Plan = exact doc entry + email. The token is HMAC-signed, expires in 15 min and is bound to the SHA-256 of each payload |
+| 21 | MCP server | `mcp_server/server.py` | stdio FastMCP tools `append_to_doc`, `create_email_draft` (no send tool). Verifies the token, idempotent per run |
+| 22 | MCP client + orchestrator | `m5_pulse/mcp_client.py`, `m5_pulse/run_pipeline.py` | `outputs/notes_log.md` + `.jsonl`, `outputs/email_draft_<date>_<id>.md` + `.eml`, `runs/<run_id>.json` |
+| 23 | UI | `pages/2_Weekly_Pulse.py` | Streamlit page: tabs Step 1–3 + Approval (Approve both / doc / draft / Reject) |
+
+**Where approval happens:**
+- UI: the **Approval & MCP actions** tab
+- CLI: the `input()` prompt in `m5_pulse/run_pipeline.py::main`, or `--approve`
+- Enforcement: `approval.verify_token()`, inside each MCP tool
+
+Reject → zero tool calls, which is recorded in the run log.
+
+**Run:**
+```
+python scripts/fetch_reviews.py
+python -m m5_pulse.run_pipeline              # asks for approval
+streamlit run streamlit_app.py               # → "Weekly Pulse" page in the sidebar
+```
+
+**Guardrails and edge cases (tested in `tests/test_m5_pulse.py`):**
+- PII is masked before any LLM call or output.
+- Quotes are exact substrings of the cleaned reviews.
+- The explainer's topic must equal the detected fee.
+- Explainer numbers must appear in the cited chunks.
+- If the fee has fewer than 3 mentions → `low_confidence`.
+- If the fee isn't covered by the indexed pages → `needs_review`, with a hint to add an official page.
+- Token missing, expired, wrong signature, changed payload or unapproved action → the tool refuses.
+- A repeat call for the same run → `skipped_duplicate`.
+
+**Backends:** `local` is the default. Google Docs, Notion and Gmail are switched in `config.yaml → mcp`, and need their own OAuth set up and a backend added in `mcp_server/server.py`. The tool contract doesn't change.

@@ -1,0 +1,130 @@
+review_id,date,rating,review_text,source,app_version
+syn-0064,2026-10-15,1,"Login OTP is not coming, stuck on loading screen. Please fix this bug.",synthetic,9.9.0
+syn-0011,2026-11-07,1,"Exit charge applied on my fund when I sold after 6 months, app never warned me before redeeming.",synthetic,9.9.0
+syn-0091,2026-12-02,1,"Raised a complaint about my order, support executive gave no clear answer. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0050,2026-10-13,2,"SIP debited but units not allotted on time, order shows pending.",synthetic,9.9.0
+syn-0097,2026-10-23,4,"Very easy to use app for mutual funds, simple interface and good for beginners.",synthetic,9.9.0
+syn-0081,2026-09-30,1,App crashes every time I open the portfolio page after the latest update. Please look into it.,synthetic,9.9.0
+syn-0038,2026-10-09,2,Bank transfer after withdrawal is very slow and there is no tracking information. Disappointed.,synthetic,9.9.0
+syn-0027,2026-10-01,2,"Withdrawal money not credited to my bank account even after 5 days, very bad experience.",synthetic,9.9.0
+syn-0037,2026-10-27,3,"My redemption is stuck, no update on when money will reach my bank account. Disappointed.",synthetic,9.9.0
+syn-0073,2026-10-18,1,"Getting error message while logging in, OTP verification fails repeatedly. Disappointed.",synthetic,9.9.0
+syn-0049,2026-10-31,3,"Mandate setup keeps failing, cannot start my SIP. Tried three times.",synthetic,9.9.0
+syn-0096,2026-10-06,1,"Help section chat is useless, need a human support option for issues. Please look into it.",synthetic,9.9.0
+syn-0068,2026-10-23,3,"After update the app is not working properly on my phone, frequent glitches.",synthetic,9.9.0
+syn-0024,2026-10-28,2,"Exit charge applied on my fund when I sold after 6 months, app never warned me before redeeming. Disappointed.",synthetic,9.9.0
+syn-0071,2026-10-20,3,"Very slow app since update, charts keep loading and sometimes shows server error. Please look into it.",synthetic,9.9.0
+syn-0004,2026-10-20,1,Hidden charges! Redeemed my mutual fund and around 1% was deducted from the amount.,synthetic,9.9.0
+syn-0061,2026-10-16,2,"Autopay for SIP is unreliable, installment skipped this month without any alert. Disappointed.",synthetic,9.9.0
+syn-0111,2026-11-11,4,"Love the simple user friendly interface, investing in funds is very easy. Thanks.",synthetic,9.9.0
+syn-0080,2026-10-05,3,"After update the app is not working properly on my phone, frequent glitches. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0101,2026-10-17,4,"Excellent experience so far, started my first SIP in minutes.",synthetic,9.9.0
+syn-0106,2026-11-19,4,"Great app, helpful information on every fund and easy to track portfolio. Keep it up.",synthetic,9.9.0
+syn-0114,2026-10-25,5,"Nice and simple app, direct mutual funds with zero commission is great. Recommended.",synthetic,9.9.0
+syn-0075,2026-10-20,2,App crashes every time I open the portfolio page after the latest update. Disappointed.,synthetic,9.9.0
+syn-0001,2026-10-25,1,"Money deducted when I redeemed my mutual fund, nobody told me there is a charge on redemption.",synthetic,9.9.0
+syn-0126,2026-10-02,5,"Nice and simple app, direct mutual funds with zero commission is great. Keep it up.",synthetic,9.9.0
+syn-0045,2026-10-03,1,"Withdrawal money not credited to my bank account even after 5 days, very bad experience. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0014,2026-11-18,2,"Money deducted when I redeemed my mutual fund, nobody told me there is a charge on redemption. Disappointed.",synthetic,9.9.0
+syn-0125,2026-10-31,4,"Excellent experience so far, started my first SIP in minutes. Keep it up.",synthetic,9.9.0
+syn-0023,2026-11-04,1,I was charged when I redeemed my SIP units early. Not transparent at all about this charge. Please look into it.,synthetic,9.9.0
+syn-0092,2026-10-06,2,"Help section chat is useless, need a human support option for issues. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0059,2026-10-01,3,"Mandate setup keeps failing, cannot start my SIP. Tried three times. Disappointed.",synthetic,9.9.0
+syn-0043,2026-10-30,1,"My redemption is stuck, no update on when money will reach my bank account. Please look into it.",synthetic,9.9.0
+syn-0048,2026-10-11,3,"My SIP order failed even though money was debited from bank, refund took a week.",synthetic,9.9.0
+syn-0076,2026-11-21,2,"Login OTP is not coming, stuck on loading screen. Please fix this bug. Please look into it.",synthetic,9.9.0
+syn-0112,2026-11-03,4,"Great app, helpful information on every fund and easy to track portfolio. Keep it up.",synthetic,9.9.0
+syn-0053,2026-11-06,3,"My SIP order failed even though money was debited from bank, refund took a week. Please look into it.",synthetic,9.9.0
+syn-0035,2026-11-01,2,"Sold units but money not received in bank yet, status shows processing for days. Please look into it.",synthetic,9.9.0
+syn-0095,2026-11-07,1,"Raised a complaint about my order, support executive gave no clear answer. Please look into it.",synthetic,9.9.0
+syn-0070,2026-11-16,3,"Login OTP is not coming, stuck on loading screen. Please fix this bug. Disappointed.",synthetic,9.9.0
+syn-0074,2026-11-03,2,"After update the app is not working properly on my phone, frequent glitches. Disappointed.",synthetic,9.9.0
+syn-0094,2026-10-22,2,"No proper customer care number, email support takes days to respond. Disappointed.",synthetic,9.9.0
+syn-0009,2026-11-24,2,"Redemption amount less than current value, there should be a clear message about deduction on withdraw.",synthetic,9.9.0
+syn-0120,2026-11-12,4,"Nice and simple app, direct mutual funds with zero commission is great. Thanks.",synthetic,9.9.0
+syn-0110,2026-11-22,4,"Best app to start SIP, smooth experience and clean design. Keep it up.",synthetic,9.9.0
+syn-0113,2026-10-02,4,"Excellent experience so far, started my first SIP in minutes. Thanks.",synthetic,9.9.0
+syn-0084,2026-11-24,3,"App hangs when I try to open fund details, have to restart many times. Hope this gets fixed soon.",synthetic,9.9.0
+syn-old1,2026-06-01,2,Old review outside the window should be dropped.,synthetic,
+syn-0006,2026-12-01,1,"Charged exit load on my mid cap fund redemption, I did not know the 1 year rule.",synthetic,9.9.0
+syn-0007,2026-10-11,2,"Sold my mutual fund units and the amount received was lower, some charge was deducted without warning.",synthetic,9.9.0
+syn-0015,2026-11-17,1,I withdrew my SIP after 8 months and got less amount than shown. Why was money cut on redemption? Hope this gets fixed soon.,synthetic,9.9.0
+syn-short,2026-12-02,5,Good app,synthetic,
+syn-0005,2026-10-02,1,Why is there a fee when I withdraw from my fund? Value shown and amount credited were different.,synthetic,9.9.0
+syn-0088,2026-11-07,1,"Help section chat is useless, need a human support option for issues.",synthetic,9.9.0
+syn-0093,2026-10-22,2,"Customer support never replies to my ticket, only automated chat responses. Please look into it.",synthetic,9.9.0
+syn-0040,2026-12-03,2,"Redeemed my fund on Monday, amount still pending in my account. Stuck money is scary. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0109,2026-11-19,4,"Very easy to use app for mutual funds, simple interface and good for beginners. Keep it up.",synthetic,9.9.0
+syn-0022,2026-10-28,1,"Redemption amount less than current value, there should be a clear message about deduction on withdraw. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0025,2026-10-09,2,"Money cut while withdrawing from mutual fund. Customer care said it is exit load, should be shown upfront. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0002,2026-10-16,1,I withdrew my SIP after 8 months and got less amount than shown. Why was money cut on redemption?,synthetic,9.9.0
+syn-0116,2026-10-21,5,"Best app to start SIP, smooth experience and clean design. Keep it up.",synthetic,9.9.0
+syn-0077,2026-10-05,2,"Very slow app since update, charts keep loading and sometimes shows server error. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0030,2026-10-13,1,"Withdrawal takes too long compared to other apps, please fix the transfer delay.",synthetic,9.9.0
+syn-0119,2026-10-01,4,"Excellent experience so far, started my first SIP in minutes. Recommended.",synthetic,9.9.0
+syn-0108,2026-10-06,5,"Nice and simple app, direct mutual funds with zero commission is great. Recommended.",synthetic,9.9.0
+syn-0003,2026-11-26,1,"Exit load was charged when I sold my fund units, this was not clearly shown before I confirmed.",synthetic,9.9.0
+syn-0087,2026-11-07,2,"Raised a complaint about my order, support executive gave no clear answer.",synthetic,9.9.0
+syn-0012,2026-10-16,1,"Money cut while withdrawing from mutual fund. Customer care said it is exit load, should be shown upfront.",synthetic,9.9.0
+syn-0100,2026-11-25,4,"Great app, helpful information on every fund and easy to track portfolio.",synthetic,9.9.0
+syn-0046,2026-10-09,2,"Redeemed my fund on Monday, amount still pending in my account. Stuck money is scary. Please look into it.",synthetic,9.9.0
+syn-0107,2026-10-07,4,"Excellent experience so far, started my first SIP in minutes. Keep it up.",synthetic,9.9.0
+syn-0115,2026-10-13,4,"Very easy to use app for mutual funds, simple interface and good for beginners. Recommended.",synthetic,9.9.0
+syn-0044,2026-11-04,2,Bank transfer after withdrawal is very slow and there is no tracking information. Disappointed.,synthetic,9.9.0
+syn-0052,2026-11-25,1,"SIP installment failed again because autopay mandate did not work, missed the NAV date. Please look into it.",synthetic,9.9.0
+syn-0117,2026-09-30,5,"Love the simple user friendly interface, investing in funds is very easy. Recommended.",synthetic,9.9.0
+syn-0056,2026-12-05,1,"Autopay for SIP is unreliable, installment skipped this month without any alert. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0123,2026-09-30,5,"Love the simple user friendly interface, investing in funds is very easy. Thanks.",synthetic,9.9.0
+syn-0082,2026-09-29,2,"Login OTP is not coming, stuck on loading screen. Please fix this bug. Please look into it.",synthetic,9.9.0
+syn-0021,2026-10-07,2,Got exit load deducted on redemption within a year. Please show this clearly on the sell screen. Hope this gets fixed soon.,synthetic,9.9.0
+syn-0063,2026-10-05,3,App crashes every time I open the portfolio page after the latest update.,synthetic,9.9.0
+syn-0102,2026-10-05,4,"Nice and simple app, direct mutual funds with zero commission is great.",synthetic,9.9.0
+syn-0013,2026-11-07,1,What is this stamp duty deducted on every SIP installment? Small amount but no explanation.,synthetic,9.9.0
+syn-0029,2026-11-16,2,"Sold units but money not received in bank yet, status shows processing for days.",synthetic,9.9.0
+syn-0060,2026-11-29,2,"SIP debited but units not allotted on time, order shows pending. Disappointed.",synthetic,9.9.0
+syn-0105,2026-11-25,4,"Love the simple user friendly interface, investing in funds is very easy. Thanks.",synthetic,9.9.0
+syn-0033,2026-10-22,3,"Withdrawal money not credited to my bank account even after 5 days, very bad experience. Disappointed.",synthetic,9.9.0
+syn-0019,2026-11-09,2,"Charged exit load on my mid cap fund redemption, I did not know the 1 year rule. Disappointed.",synthetic,9.9.0
+syn-0047,2026-10-31,1,"SIP installment failed again because autopay mandate did not work, missed the NAV date.",synthetic,9.9.0
+syn-0085,2026-11-02,2,"Customer support never replies to my ticket, only automated chat responses.",synthetic,9.9.0
+syn-0083,2026-12-02,3,"Very slow app since update, charts keep loading and sometimes shows server error. Please look into it.",synthetic,9.9.0
+syn-0020,2026-09-28,2,"Sold my mutual fund units and the amount received was lower, some charge was deducted without warning. Disappointed.",synthetic,9.9.0
+syn-0103,2026-10-24,4,"Very easy to use app for mutual funds, simple interface and good for beginners. Thanks.",synthetic,9.9.0
+syn-0039,2026-10-17,3,"Withdrawal money not credited to my bank account even after 5 days, very bad experience. Disappointed.",synthetic,9.9.0
+syn-0098,2026-10-05,4,"Best app to start SIP, smooth experience and clean design.",synthetic,9.9.0
+syn-0028,2026-11-14,2,"Redeemed my fund on Monday, amount still pending in my account. Stuck money is scary.",synthetic,9.9.0
+syn-0099,2026-10-05,5,"Love the simple user friendly interface, investing in funds is very easy.",synthetic,9.9.0
+syn-0055,2026-11-12,2,"SIP debited but units not allotted on time, order shows pending. Disappointed.",synthetic,9.9.0
+syn-0031,2026-11-26,3,"My redemption is stuck, no update on when money will reach my bank account.",synthetic,9.9.0
+syn-0086,2026-11-14,2,"No proper customer care number, email support takes days to respond.",synthetic,9.9.0
+syn-0010,2026-11-28,1,I was charged when I redeemed my SIP units early. Not transparent at all about this charge.,synthetic,9.9.0
+syn-0041,2026-11-14,3,"Sold units but money not received in bank yet, status shows processing for days. Hope this gets fixed soon.",synthetic,9.9.0
+syn-pii1,2026-12-01,1,"My PAN ABCDE1234F is linked but withdrawal not credited, call me 9876543210",synthetic,
+syn-0051,2026-10-18,1,"Autopay for SIP is unreliable, installment skipped this month without any alert.",synthetic,9.9.0
+syn-0016,2026-10-27,1,"Exit load was charged when I sold my fund units, this was not clearly shown before I confirmed. Disappointed.",synthetic,9.9.0
+syn-0054,2026-12-04,2,"Mandate setup keeps failing, cannot start my SIP. Tried three times. Please look into it.",synthetic,9.9.0
+syn-0018,2026-11-27,1,Why is there a fee when I withdraw from my fund? Value shown and amount credited were different. Please look into it.,synthetic,9.9.0
+syn-0118,2026-11-19,4,"Great app, helpful information on every fund and easy to track portfolio. Recommended.",synthetic,9.9.0
+syn-0121,2026-11-13,4,"Very easy to use app for mutual funds, simple interface and good for beginners. Keep it up.",synthetic,9.9.0
+syn-0072,2026-11-26,1,"App hangs when I try to open fund details, have to restart many times. Please look into it.",synthetic,9.9.0
+syn-0034,2026-10-08,1,"Redeemed my fund on Monday, amount still pending in my account. Stuck money is scary. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0067,2026-11-15,1,"Getting error message while logging in, OTP verification fails repeatedly.",synthetic,9.9.0
+syn-0090,2026-09-30,2,"No proper customer care number, email support takes days to respond. Please look into it.",synthetic,9.9.0
+syn-0032,2026-10-26,2,Bank transfer after withdrawal is very slow and there is no tracking information.,synthetic,9.9.0
+syn-0124,2026-11-28,4,"Great app, helpful information on every fund and easy to track portfolio. Keep it up.",synthetic,9.9.0
+syn-0062,2026-10-16,1,"SIP installment failed again because autopay mandate did not work, missed the NAV date. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0104,2026-10-16,5,"Best app to start SIP, smooth experience and clean design. Recommended.",synthetic,9.9.0
+syn-0069,2026-11-22,1,App crashes every time I open the portfolio page after the latest update. Please look into it.,synthetic,9.9.0
+syn-0122,2026-11-20,4,"Best app to start SIP, smooth experience and clean design. Thanks.",synthetic,9.9.0
+syn-0058,2026-10-26,1,"My SIP order failed even though money was debited from bank, refund took a week. Disappointed.",synthetic,9.9.0
+syn-0036,2026-11-27,1,"Withdrawal takes too long compared to other apps, please fix the transfer delay. Disappointed.",synthetic,9.9.0
+syn-0089,2026-10-15,1,"Customer support never replies to my ticket, only automated chat responses. Please look into it.",synthetic,9.9.0
+syn-0026,2026-11-26,1,What is this stamp duty deducted on every SIP installment? Small amount but no explanation. Disappointed.,synthetic,9.9.0
+syn-0066,2026-11-09,2,"App hangs when I try to open fund details, have to restart many times.",synthetic,9.9.0
+syn-0078,2026-11-25,1,"App hangs when I try to open fund details, have to restart many times. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0065,2026-11-11,1,"Very slow app since update, charts keep loading and sometimes shows server error.",synthetic,9.9.0
+syn-0079,2026-10-23,3,"Getting error message while logging in, OTP verification fails repeatedly. Please look into it.",synthetic,9.9.0
+syn-0042,2026-10-03,1,"Withdrawal takes too long compared to other apps, please fix the transfer delay. Please look into it.",synthetic,9.9.0
+syn-0057,2026-09-28,2,"SIP installment failed again because autopay mandate did not work, missed the NAV date. Hope this gets fixed soon.",synthetic,9.9.0
+syn-0017,2026-11-11,2,Hidden charges! Redeemed my mutual fund and around 1% was deducted from the amount. Please look into it.,synthetic,9.9.0
+syn-0008,2026-11-27,1,Got exit load deducted on redemption within a year. Please show this clearly on the sell screen.,synthetic,9.9.0

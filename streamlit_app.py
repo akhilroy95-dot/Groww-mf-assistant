@@ -88,7 +88,7 @@ st.caption("Try an example:")
 cols = st.columns(len(cfg["examples"]))
 clicked = None
 for col, ex in zip(cols, cfg["examples"]):
-    if col.button(ex, use_container_width=True):
+    if col.button(ex, width="stretch"):
         clicked = ex
 
 
