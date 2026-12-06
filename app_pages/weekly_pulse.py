@@ -246,6 +246,46 @@ def csv_summary(p: Path) -> str | None:
         return None
 
 
+# ------------------------------------------------------------------ shared, memory-safe analysis
+@st.cache_resource
+def _shared():
+    """Process-wide: one analysis at a time (free tier ≈ 1 GB RAM) + a small result cache."""
+    import threading
+    from collections import OrderedDict
+    return {"lock": threading.Lock(), "cache": OrderedDict()}
+
+
+def run_analysis(path: Path, weeks: int, ratings: set | None, say) -> dict:
+    import copy
+    import gc
+    import time
+    import uuid
+    from datetime import datetime, timezone
+    from m5_pulse.run_pipeline import analyse
+    sh = _shared()
+    st_ = path.stat()
+    key = (str(path), st_.st_size, int(st_.st_mtime), weeks, tuple(sorted(ratings)) if ratings else None)
+    if not sh["lock"].acquire(blocking=False):
+        say("Another analysis is running on this server · waiting for it to finish")
+        sh["lock"].acquire()
+    try:
+        hit = sh["cache"].get(key)
+        if hit and time.time() - hit[0] < 3 * 3600:
+            say("Same reviews and settings were analysed recently · reusing that result")
+            state = copy.deepcopy(hit[1])
+        else:
+            state = analyse(path, weeks=weeks, ratings=ratings, progress=say)
+            sh["cache"][key] = (time.time(), copy.deepcopy(state))
+            while len(sh["cache"]) > 4:
+                sh["cache"].popitem(last=False)
+            gc.collect()
+    finally:
+        sh["lock"].release()
+    # fresh run id per visitor so approvals and notes entries stay separate
+    state["run_id"] = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}_{uuid.uuid4().hex[:6]}"
+    return state
+
+
 # ------------------------------------------------------------------ state
 ss = st.session_state
 ss.setdefault("step", 1)
@@ -312,14 +352,13 @@ if ss.step == 1:
         else:
             path = SYN_CSV
         if path:
-            from m5_pulse.run_pipeline import analyse
             import time as _t
             t0 = _t.time()
             ss.pulse_state = None
             with st.status("Analysing reviews…", expanded=True) as status:
                 try:
-                    ss.pulse_state = analyse(path, weeks=ss.weeks, ratings=RATING_OPTS[ss.rating_opt],
-                                             progress=lambda m: status.write(f"{m}  ·  {int(_t.time() - t0)}s"))
+                    ss.pulse_state = run_analysis(Path(path), ss.weeks, RATING_OPTS[ss.rating_opt],
+                                                  lambda m: status.write(f"{m}  ·  {int(_t.time() - t0)}s"))
                     ss.pulse_state["source_label"] = src_label
                     ss.pulse_decision = None
                     status.update(label=f"Done in {int(_t.time() - t0)}s", state="complete")

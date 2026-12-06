@@ -79,7 +79,7 @@ embedding:
   model: sentence-transformers/all-MiniLM-L6-v2
   backend: onnx                   # onnx (default, light, deployable) | sentence_transformers
   onnx_model_dir: models/all-MiniLM-L6-v2-onnx   # fetched by: python scripts/download_model.py
-  batch_size: 32
+  batch_size: 16
   normalize: true
   dim: 384
 
@@ -127,7 +127,7 @@ reviews:
   country: in
   window_weeks: 10                      # 8–12
   max_reviews: 3000
-  max_analyse: 1200                     # newest N reviews analysed per run (keeps the free server fast)
+  max_analyse: 800                      # newest N reviews analysed per run (keeps the free server fast)
   raw_csv: data/reviews/00_raw.csv      # written by scripts/fetch_reviews.py
   dir: data/reviews
   min_words: 4

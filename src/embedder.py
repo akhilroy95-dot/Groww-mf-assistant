@@ -32,7 +32,12 @@ class Embedder:
             self._tok = Tokenizer.from_file(str(d / "tokenizer.json"))
             self._tok.enable_truncation(max_length=256)  # all-MiniLM-L6-v2 max_seq_length
             self._tok.enable_padding(pad_id=0, pad_token="[PAD]")
-            self._sess = ort.InferenceSession(str(d / "model.onnx"), providers=["CPUExecutionProvider"])
+            so = ort.SessionOptions()
+            so.enable_cpu_mem_arena = False      # don't keep a growing memory pool (free tier has ~1 GB)
+            so.enable_mem_pattern = False
+            so.intra_op_num_threads = 2
+            so.inter_op_num_threads = 1
+            self._sess = ort.InferenceSession(str(d / "model.onnx"), sess_options=so, providers=["CPUExecutionProvider"])
             self._inputs = {i.name for i in self._sess.get_inputs()}
         else:
             raise ValueError(f"unknown embedding backend: {self.backend}")

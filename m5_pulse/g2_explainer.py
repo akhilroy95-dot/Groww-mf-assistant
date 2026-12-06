@@ -22,9 +22,19 @@ def _numbers(text: str) -> list[str]:
     return re.findall(r"\d+(?:\.\d+)?\s?%|\d+\s?(?:year|years|month|months|days?)\b|₹\s?[\d,]+", text, flags=re.I)
 
 
+_RETRIEVER = None
+
+
+def _retriever():
+    global _RETRIEVER
+    if _RETRIEVER is None:                       # one shared instance per process (memory)
+        from src.retriever import Retriever
+        _RETRIEVER = Retriever()
+    return _RETRIEVER
+
+
 def retrieve(fee_name: str) -> list[dict]:
-    from src.retriever import Retriever
-    r = Retriever()
+    r = _retriever()
     field = FEE_FIELD.get(fee_name.lower())
     schemes = [s for s in get_config()["sources"] if s["doc_type"] == "scheme"]
     found: dict[str, dict] = {}
