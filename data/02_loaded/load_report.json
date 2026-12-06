@@ -1,0 +1,117 @@
+[
+  {
+    "doc_id": "hdfc_amc",
+    "status": "ok",
+    "facts_found": [
+      "total_aum",
+      "num_schemes",
+      "incorporation_date",
+      "sebi_approval",
+      "address"
+    ],
+    "facts_missing": [],
+    "sections": 2,
+    "excluded_sections": [
+      "Fund Categories",
+      "List of HDFC Mutual Fund in India",
+      "View Mutual Funds from Other AMCs"
+    ]
+  },
+  {
+    "doc_id": "hdfc_large_cap",
+    "status": "ok",
+    "facts_found": [
+      "expense_ratio",
+      "exit_load",
+      "min_sip",
+      "min_lumpsum",
+      "riskometer",
+      "benchmark",
+      "fund_size",
+      "launch_date",
+      "stamp_duty",
+      "tax_implication"
+    ],
+    "facts_missing": [],
+    "sections": 9,
+    "excluded_sections": [
+      "Return calculator",
+      "Holdings (48)",
+      "Returns and rankings",
+      "Compare similar funds"
+    ]
+  },
+  {
+    "doc_id": "hdfc_flexi_cap",
+    "status": "ok",
+    "facts_found": [
+      "expense_ratio",
+      "exit_load",
+      "min_sip",
+      "min_lumpsum",
+      "riskometer",
+      "benchmark",
+      "fund_size",
+      "launch_date",
+      "stamp_duty",
+      "tax_implication"
+    ],
+    "facts_missing": [],
+    "sections": 9,
+    "excluded_sections": [
+      "Return calculator",
+      "Holdings (90)",
+      "Returns and rankings",
+      "Compare similar funds"
+    ]
+  },
+  {
+    "doc_id": "hdfc_elss",
+    "status": "ok",
+    "facts_found": [
+      "expense_ratio",
+      "exit_load",
+      "min_sip",
+      "min_lumpsum",
+      "lock_in",
+      "riskometer",
+      "benchmark",
+      "fund_size",
+      "launch_date",
+      "stamp_duty",
+      "tax_implication"
+    ],
+    "facts_missing": [],
+    "sections": 9,
+    "excluded_sections": [
+      "Return calculator",
+      "Holdings (64)",
+      "Returns and rankings",
+      "Compare similar funds"
+    ]
+  },
+  {
+    "doc_id": "hdfc_mid_cap",
+    "status": "ok",
+    "facts_found": [
+      "expense_ratio",
+      "exit_load",
+      "min_sip",
+      "min_lumpsum",
+      "riskometer",
+      "benchmark",
+      "fund_size",
+      "launch_date",
+      "stamp_duty",
+      "tax_implication"
+    ],
+    "facts_missing": [],
+    "sections": 9,
+    "excluded_sections": [
+      "Return calculator",
+      "Holdings (81)",
+      "Returns and rankings",
+      "Compare similar funds"
+    ]
+  }
+]

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HDFC Fund Facts Assistant</title>
+<style>
+  /* Interim UI — will be replaced by the Stitch design. Palette: Groww-style green + neutrals. */
+  :root{--green:#00D09C;--green-dark:#00B386;--green-tint:#E6FAF5;--ink:#44475B;--ink-2:#7C7E8C;
+        --line:#E9E9EB;--bg:#F8F9FA;--card:#FFFFFF;--warn:#EB5B3C;--radius:12px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .bar{max-width:880px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:10px}
+  .logo{width:30px;height:30px;border-radius:50%;background:var(--green)}
+  .bar b{font-size:17px}
+  main{max-width:880px;margin:auto;padding:24px 20px 140px}
+  h1{font-size:26px;margin:4px 0 6px}
+  .sub{color:var(--ink-2);margin:0 0 14px}
+  .note{display:inline-block;background:var(--green-tint);color:var(--green-dark);font-weight:600;font-size:13px;
+        padding:6px 12px;border-radius:999px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;
+        cursor:pointer;font-size:14px}
+  .chip:hover{border-color:var(--green);color:var(--green-dark)}
+  #chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  .msg{max-width:85%;padding:12px 16px;border-radius:var(--radius);line-height:1.5;font-size:15px}
+  .user{align-self:flex-end;background:var(--green);color:#fff}
+  .bot{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+  .tag{font-size:12px;font-weight:600;color:var(--green-dark);text-transform:uppercase;letter-spacing:.04em}
+  .tag.warn{color:var(--warn)}
+  .src{margin-top:8px;font-size:13px}.src a{color:var(--green-dark);word-break:break-all}
+  .upd{font-size:12px;color:var(--ink-2);margin-top:4px}
+  form{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line)}
+  .inner{max-width:880px;margin:auto;padding:14px 20px;display:flex;gap:10px}
+  input{flex:1;padding:13px 16px;border:1px solid var(--line);border-radius:var(--radius);font-size:15px;color:var(--ink)}
+  input:focus{outline:2px solid var(--green-tint);border-color:var(--green)}
+  button.send{background:var(--green);color:#fff;border:0;border-radius:var(--radius);padding:0 22px;font-weight:600;cursor:pointer}
+  button.send:disabled{opacity:.6}
+  footer{font-size:12px;color:var(--ink-2);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo"></div><b>HDFC Fund Facts Assistant</b></div></header>
+<main>
+  <h1>Ask about HDFC Mutual Fund schemes</h1>
+  <p class="sub" id="welcome">Hi! I answer factual questions about HDFC Mutual Fund schemes listed on Groww.</p>
+  <span class="note" id="disclaimer">Facts-only. No investment advice.</span>
+  <div class="chips" id="examples"></div>
+  <div id="chat" aria-live="polite"></div>
+  <footer>Answers come only from official public pages, with one source link each. This assistant does not provide
+    investment advice, recommendations or performance comparisons. Do not enter PAN, Aadhaar, account numbers,
+    OTPs, phone numbers or email.</footer>
+</main>
+<form id="ask"><div class="inner">
+  <input id="q" maxlength="500" autocomplete="off" placeholder="e.g. What is the exit load of HDFC Mid Cap Fund?" />
+  <button class="send" id="send">Ask</button>
+</div></form>
+<script>
+  // API contract (keep when swapping in the Stitch design):
+  //   GET  /api/meta -> {welcome, disclaimer, examples[], scope[]}
+  //   POST /api/ask  {question} -> {type, text, source_url, last_updated, used_llm}
+  const API = window.API_BASE || "";
+  const $ = (id) => document.getElementById(id);
+  const LABEL = {answer:"Answer", refusal:"Facts only", performance:"No performance claims", pii:"Personal data blocked",
+                 not_found:"Not in sources", out_of_scope:"Out of scope", clarify:"Need a detail", error:"Error"};
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function add(html, cls){ const d=document.createElement("div"); d.className="msg "+cls; d.innerHTML=html;
+    $("chat").appendChild(d); d.scrollIntoView({behavior:"smooth", block:"end"}); return d; }
+
+  // client-side mask so personal details are never shown back (the API also blocks them)
+  const PII = /\b[A-Za-z]{5}\d{4}[A-Za-z]\b|\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b|\b[6-9]\d{9}\b|[\w.+-]+@[\w-]+\.[\w.-]+|\b\d{9,18}\b/;
+
+  async function ask(q){
+    q = q.trim(); if(!q) return;
+    add(PII.test(q) ? "🔒 <i>Message hidden — it contained personal details</i>" : esc(q), "user"); $("q").value=""; $("send").disabled=true;
+    const pending = add("Searching official sources…", "bot");
+    try{
+      const r = await fetch(API + "/api/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+                                               body: JSON.stringify({question:q})});
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      const a = await r.json();
+      const warn = a.type !== "answer" ? " warn" : "";
+      pending.innerHTML = `<div class="tag${warn}">${LABEL[a.type]||a.type}</div><div>${esc(a.text)}</div>
+        <div class="src">Source: <a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.source_url)}</a></div>
+        <div class="upd">Last updated from sources: ${esc(a.last_updated)}</div>`;
+    }catch(e){ pending.innerHTML = `<div class="tag warn">Error</div>Could not reach the assistant (${esc(e.message)}).`; }
+    $("send").disabled=false;
+  }
+
+  $("ask").addEventListener("submit", e => { e.preventDefault(); ask($("q").value); });
+  fetch(API + "/api/meta").then(r => r.json()).then(m => {
+    $("welcome").textContent = m.welcome; $("disclaimer").textContent = m.disclaimer;
+    m.examples.forEach(ex => { const b=document.createElement("button"); b.className="chip"; b.type="button";
+      b.textContent=ex; b.onclick=()=>ask(ex); $("examples").appendChild(b); });
+  }).catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "strategy": "hybrid_fact_section",
+  "total_chunks": 64,
+  "per_doc": {
+    "hdfc_amc": {
+      "fact": 5,
+      "section": 1
+    },
+    "hdfc_large_cap": {
+      "fact": 10,
+      "section": 4
+    },
+    "hdfc_flexi_cap": {
+      "fact": 10,
+      "section": 4
+    },
+    "hdfc_elss": {
+      "fact": 11,
+      "section": 5
+    },
+    "hdfc_mid_cap": {
+      "fact": 10,
+      "section": 4
+    }
+  },
+  "length_chars": {
+    "min": 40,
+    "avg": 119,
+    "max": 570
+  }
+}

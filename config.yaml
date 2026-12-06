@@ -1,0 +1,119 @@
+# ---------------------------------------------------------------
+# Groww MF FAQ Assistant — central configuration
+# Change models / DB / chunking / retrieval here. Secrets go in .env
+# ---------------------------------------------------------------
+project:
+  name: "Groww MF FAQ Assistant"
+  welcome: "Hi! I answer factual questions about HDFC Mutual Fund schemes listed on Groww."
+  disclaimer: "Facts-only. No investment advice."
+
+paths:
+  raw: data/01_raw
+  loaded: data/02_loaded
+  chunks: data/03_chunks
+  embeddings: data/04_embeddings
+  vectordb: data/05_vectordb
+  logs: logs
+  docs: docs
+  models: models
+
+# Phase 2 — only these pages are scraped. Links inside them are NOT followed.
+sources:
+  - id: hdfc_amc
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+    doc_type: amc
+    scheme: HDFC Mutual Fund
+    aliases: [hdfc mutual fund, hdfc amc, hdfc mf, fund house, amc]
+  - id: hdfc_large_cap
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    doc_type: scheme
+    scheme: HDFC Large Cap Fund Direct Growth
+    aliases: [large cap, largecap, top 100, bluechip hdfc]
+  - id: hdfc_flexi_cap
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+    doc_type: scheme
+    scheme: HDFC Flexi Cap Direct Plan Growth
+    aliases: [flexi cap, flexicap, flexi, hdfc equity fund]
+  - id: hdfc_elss
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+    doc_type: scheme
+    scheme: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    aliases: [elss, tax saver, taxsaver, tax saving, 80c]
+  - id: hdfc_mid_cap
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    doc_type: scheme
+    scheme: HDFC Mid Cap Fund Direct Growth
+    aliases: [mid cap, midcap, mid-cap, mid cap opportunities]
+
+scraping:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  timeout_s: 25
+  retries: 3
+  delay_s: 2
+  allowed_domains: [groww.in]
+  follow_links: false        # never crawl internal links
+
+loading:
+  drop_tags: [style, noscript, svg, nav, header, footer, form, iframe, button]
+  heading_tags: [h1, h2, h3, h4]
+
+chunking:
+  strategy: hybrid_fact_section   # fact chunks + heading-based section chunks
+  fact_chunks: true
+  section_max_chars: 900
+  section_overlap_chars: 120
+  min_chunk_chars: 40
+  exclude_sections:               # no performance content in the corpus
+    - return calculator
+    - returns and rankings
+    - returns calculator
+    - compare similar funds
+    - holdings
+    - annualised returns
+    - absolute returns
+    - view mutual funds from other amcs
+    - fund categories
+    - list of hdfc mutual fund
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  backend: onnx                   # onnx (default, light, deployable) | sentence_transformers
+  onnx_model_dir: models/all-MiniLM-L6-v2-onnx   # fetched by: python scripts/download_model.py
+  batch_size: 32
+  normalize: true
+  dim: 384
+
+vector_db:
+  provider: chromadb
+  collection: groww_hdfc_mf
+  distance: cosine
+  batch_size: 128
+
+retrieval:
+  top_k: 4
+  min_similarity: 0.30
+  field_boost: 0.15        # extra score for fact chunks matching the asked field
+  use_scheme_filter: true
+
+llm:
+  # provider and model are read from .env (LLM_PROVIDER, LLM_MODEL)
+  default_provider: groq
+  temperature: 0.1
+  max_tokens: 300
+  timeout_s: 30
+
+answer:
+  max_sentences: 3
+  max_query_chars: 500
+
+guardrails:
+  educational_link: https://www.amfiindia.com/investor
+  factsheet_link: https://www.hdfcfund.com/investor-services/factsheets
+  statement_link: https://www.hdfcfund.com/investor-services/request-statement
+  amc_link: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  allowed_citation_domains: [groww.in, hdfcfund.com, amfiindia.com, sebi.gov.in]
+
+examples:
+  - "What is the expense ratio of HDFC Mid Cap Fund?"
+  - "What is the lock-in period for HDFC ELSS Tax Saver?"
+  - "What is the exit load of HDFC Flexi Cap Fund?"

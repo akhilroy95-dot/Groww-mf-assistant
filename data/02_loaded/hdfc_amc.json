@@ -1,0 +1,38 @@
+{
+  "doc_id": "hdfc_amc",
+  "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+  "doc_type": "amc",
+  "title": "HDFC Mutual Fund",
+  "scheme": "HDFC Mutual Fund",
+  "fetched_at": "2026-12-06",
+  "facts": {
+    "total_aum": "₹9,33,671.14 Cr",
+    "num_schemes": "84",
+    "incorporation_date": "10 Dec 1999",
+    "sebi_approval": "30 Jun 2000",
+    "address": "HDFC House, 2nd Floor, H. T. Parekh Marg, 165-166, Backbay Reclamation, Churchgate, Mumbai 400020"
+  },
+  "fact_labels": {
+    "total_aum": "Total AUM of the fund house",
+    "num_schemes": "Number of schemes",
+    "incorporation_date": "Date of incorporation",
+    "sebi_approval": "SEBI approval date",
+    "address": "Registered address"
+  },
+  "sections": [
+    {
+      "heading": "HDFC Mutual Fund",
+      "text": ""
+    },
+    {
+      "heading": "Key information about HDFC Mutual Fund",
+      "text": "AMC name\nHDFC Asset Management Company Ltd.\nTotal AUM\n₹9,33,671.14 Cr (as of end of last quarter)\nNo. of schemes\n84\nDate of Incorporation\n10 Dec 1999\nDate of SEBI approval\n30 Jun 2000\nCEO\nNavneet Munot\nManaging Director\nNavneet Munot\nCIO, Equities\nChirag Setalvad\nHead, Fixed Income\nShobhit Mehrotra\nCompliance Officer\nSupriya Sapre\nInvestor Service Officer\nSameer Sakseria\nTrustee Chairman\nVimal Bhandari\nAddress\nHDFC House, 2nd Floor, H. T. Parekh Marg, 165-166, Backbay Reclamation, Churchgate, Mumbai 400020"
+    }
+  ],
+  "excluded_sections": [
+    "Fund Categories",
+    "List of HDFC Mutual Fund in India",
+    "View Mutual Funds from Other AMCs"
+  ],
+  "char_count": 769
+}

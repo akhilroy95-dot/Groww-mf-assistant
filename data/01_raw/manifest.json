@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hdfc_amc",
+    "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "doc_type": "amc",
+    "mode": "offline_snapshot",
+    "final_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "status": 200,
+    "file": "data/01_raw/hdfc_amc.html",
+    "bytes": 2091,
+    "sha256": "f4e68ea79345cf5f83d20089d56a6a9257e0ae0541ec410c6abf9eccc29d2c1b",
+    "fetched_at": "2026-12-06"
+  },
+  {
+    "id": "hdfc_large_cap",
+    "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "doc_type": "scheme",
+    "mode": "offline_snapshot",
+    "final_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "status": 200,
+    "file": "data/01_raw/hdfc_large_cap.html",
+    "bytes": 2475,
+    "sha256": "588e5498acad65512ff5a98205fc0802b8e72ddf5a96e8db3b452e4ba342e8db",
+    "fetched_at": "2026-12-06"
+  },
+  {
+    "id": "hdfc_flexi_cap",
+    "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "doc_type": "scheme",
+    "mode": "offline_snapshot",
+    "final_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "status": 200,
+    "file": "data/01_raw/hdfc_flexi_cap.html",
+    "bytes": 2477,
+    "sha256": "dcccb077a4709340c749e0a0c951e56a70527ead50dfaff98208aaf86666b827",
+    "fetched_at": "2026-12-06"
+  },
+  {
+    "id": "hdfc_elss",
+    "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "doc_type": "scheme",
+    "mode": "offline_snapshot",
+    "final_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "status": 200,
+    "file": "data/01_raw/hdfc_elss.html",
+    "bytes": 2503,
+    "sha256": "81c964377215cfb0546f7502da60412ca2b7459b2cc1de86ce573c168b990cc2",
+    "fetched_at": "2026-12-06"
+  },
+  {
+    "id": "hdfc_mid_cap",
+    "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "doc_type": "scheme",
+    "mode": "offline_snapshot",
+    "final_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "status": 200,
+    "file": "data/01_raw/hdfc_mid_cap.html",
+    "bytes": 2482,
+    "sha256": "25b3334ecb54f3f2307814c064614e955ea1b0956aaaf6436b09ffb8d4ae519d",
+    "fetched_at": "2026-12-06"
+  }
+]

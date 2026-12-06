@@ -1,0 +1,33 @@
+{
+  "collection": "groww_hdfc_mf",
+  "chunks_in_jsonl": 64,
+  "vectors_in_db": 64,
+  "missing_in_db": [],
+  "extra_in_db": [],
+  "text_mismatch": [],
+  "vector_mismatch": [],
+  "self_retrieval_top1": "64/64",
+  "per_doc": {
+    "hdfc_amc": {
+      "chunks": 6,
+      "in_db": 6
+    },
+    "hdfc_large_cap": {
+      "chunks": 14,
+      "in_db": 14
+    },
+    "hdfc_flexi_cap": {
+      "chunks": 14,
+      "in_db": 14
+    },
+    "hdfc_elss": {
+      "chunks": 16,
+      "in_db": 16
+    },
+    "hdfc_mid_cap": {
+      "chunks": 14,
+      "in_db": 14
+    }
+  },
+  "all_chunks_present": true
+}

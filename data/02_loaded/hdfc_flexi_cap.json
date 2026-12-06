@@ -1,0 +1,77 @@
+{
+  "doc_id": "hdfc_flexi_cap",
+  "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+  "doc_type": "scheme",
+  "title": "HDFC Flexi Cap Direct Plan Growth",
+  "scheme": "HDFC Flexi Cap Direct Plan Growth",
+  "fetched_at": "2026-12-06",
+  "facts": {
+    "expense_ratio": "0.74%",
+    "exit_load": "Exit load of 1% if redeemed within 1 year.",
+    "min_sip": "₹100",
+    "min_lumpsum": "₹100",
+    "riskometer": "Very High Risk",
+    "benchmark": "NIFTY 500 Total Return Index",
+    "fund_size": "₹1,10,441.27 Cr",
+    "launch_date": "10 Dec 1999",
+    "stamp_duty": "Stamp duty on investment: 0.005% (from July 1st, 2020)",
+    "tax_implication": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%."
+  },
+  "fact_labels": {
+    "expense_ratio": "Expense ratio",
+    "exit_load": "Exit load",
+    "min_sip": "Minimum SIP",
+    "min_lumpsum": "Minimum first (lumpsum) investment",
+    "riskometer": "Riskometer (risk level)",
+    "benchmark": "Benchmark",
+    "fund_size": "Fund size (AUM)",
+    "launch_date": "Launch date",
+    "stamp_duty": "Stamp duty",
+    "tax_implication": "Tax implication"
+  },
+  "sections": [
+    {
+      "heading": "HDFC Flexi Cap Direct Plan Growth",
+      "text": "Equity Flexi Cap\nVery High Risk"
+    },
+    {
+      "heading": "Minimum investments",
+      "text": "Min. for 1st investment\n₹100\nMin. for 2nd investment\n₹100\nMin. for SIP\n₹100\nFund size (AUM)\n₹1,10,441.27 Cr\nExpense ratio\n0.74%\nMin. SIP amount\n₹100\nFund benchmark\nNIFTY 500 Total Return Index"
+    },
+    {
+      "heading": "Exit load, stamp duty and tax",
+      "text": ""
+    },
+    {
+      "heading": "Exit load",
+      "text": "Exit load of 1% if redeemed within 1 year."
+    },
+    {
+      "heading": "Stamp duty on investment",
+      "text": "Stamp duty on investment: 0.005% (from July 1st, 2020)"
+    },
+    {
+      "heading": "Tax implication",
+      "text": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%."
+    },
+    {
+      "heading": "Fund management",
+      "text": "Dhruv Muchhal (Jun 2023 - Present); Amit Ganatra (Feb 2026 - Present)"
+    },
+    {
+      "heading": "About HDFC Flexi Cap Direct Plan Growth",
+      "text": "HDFC Flexi Cap Direct Plan Growth is a Flexi Cap mutual fund scheme from HDFC Mutual Fund. Launch date: 10 Dec 1999. The fund is benchmarked against the NIFTY 500 Total Return Index."
+    },
+    {
+      "heading": "Fund house",
+      "text": "Name\nHDFC Mutual Fund\nDate of Incorporation\n10 Dec 1999"
+    }
+  ],
+  "excluded_sections": [
+    "Return calculator",
+    "Holdings (90)",
+    "Returns and rankings",
+    "Compare similar funds"
+  ],
+  "char_count": 1242
+}
