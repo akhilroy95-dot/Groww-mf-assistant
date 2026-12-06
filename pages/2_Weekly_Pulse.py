@@ -26,14 +26,15 @@ st.caption("Reviews CSV → themes → weekly pulse → fee explainer → **your
 # ---------------- input ----------------
 with st.sidebar:
     st.subheader("1 · Reviews CSV")
-    options = []
+    options = ["Fetch latest from Google Play"]
     if REAL_CSV.exists():
-        options.append(f"Real Play Store reviews ({REAL_CSV.relative_to(ROOT)})")
+        options.append(f"Saved Play Store reviews ({REAL_CSV.relative_to(ROOT)})")
     options += ["Upload a CSV", "Synthetic test data (demo only)"]
     choice = st.radio("Source", options, index=0)
     upload = st.file_uploader("CSV with review_id, date, rating, review_text", type="csv") if choice == "Upload a CSV" else None
-    if not REAL_CSV.exists():
-        st.info("No real CSV yet. Run `python scripts/fetch_reviews.py` to download the last 10 weeks of Groww reviews.")
+    if choice.startswith("Fetch"):
+        st.caption(f"Downloads public Groww reviews from the last {cfg['reviews']['window_weeks']} weeks "
+                   f"(up to {cfg['reviews']['max_reviews']}). Takes ~30–60 s.")
     info = provider_info()
     st.subheader("LLM")
     st.markdown(f"`{info['provider']}` · `{info['model'] or 'not set'}`")
@@ -43,7 +44,18 @@ with st.sidebar:
 
 
 def csv_path() -> Path | None:
-    if choice.startswith("Real"):
+    if choice.startswith("Fetch"):
+        from m5_pulse.fetch import fetch_reviews
+        box = st.empty()
+        try:
+            with st.spinner("Fetching Groww reviews from Google Play…"):
+                p = fetch_reviews(progress=lambda n: box.caption(f"{n} reviews fetched…"))
+            box.empty()
+            return p
+        except Exception as e:
+            st.error(f"Could not fetch reviews from Google Play: {e}. Try 'Upload a CSV' instead.")
+            return None
+    if choice.startswith("Saved"):
         return REAL_CSV
     if choice.startswith("Synthetic"):
         return SYN_CSV
@@ -57,7 +69,8 @@ def csv_path() -> Path | None:
 if run_clicked:
     p = csv_path()
     if p is None:
-        st.error("Upload a CSV first.")
+        if choice == "Upload a CSV":
+            st.error("Upload a CSV first.")
     else:
         from m5_pulse.run_pipeline import analyse
         with st.spinner("Cleaning, embedding, clustering, detecting fee confusion, writing outputs…"):
@@ -87,6 +100,9 @@ tab1, tab2, tab3, tab4 = st.tabs(["Step 1 · Review intelligence", "Step 2 · We
 
 with tab1:
     st.markdown(f"**Window:** {ins['window']['start']} → {ins['window']['end']} · **Source:** `{ins['source_csv']}`")
+    raw = ROOT / ins["source_csv"] if not Path(ins["source_csv"]).is_absolute() else Path(ins["source_csv"])
+    if raw.exists():
+        st.download_button("Download reviews CSV used", raw.read_bytes(), file_name="groww_reviews.csv")
     with st.expander("R1 · Cleaning stats"):
         st.json(state["stats"])
     st.markdown(f"**Themes** (k chosen by silhouette: {state['clusters']['silhouette_by_k']}, naming: {ins['theme_naming']})")

@@ -12,3 +12,4 @@ groq>=0.9
 # Hosted Streamlit app (Streamlit Community Cloud installs this file)
 streamlit>=1.35
 mcp>=1.10,<2
+google-play-scraper>=1.2
