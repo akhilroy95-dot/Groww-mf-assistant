@@ -5,6 +5,7 @@ Supported providers: groq (default), gemini, openai, anthropic, mistral.
 from __future__ import annotations
 
 import re
+import time
 
 from src.config import env, get_config
 
@@ -14,6 +15,10 @@ KEY_ENV = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY", "openai": "OPENAI
 
 class LLMUnavailable(RuntimeError):
     """No provider/key/model configured, or the provider call failed."""
+
+
+_breaker = {"until": 0.0, "reason": ""}
+BREAKER_SECONDS = 180   # after a failed call, skip the LLM for 3 min so the app falls back instantly
 
 
 def provider_info() -> dict:
@@ -39,17 +44,19 @@ def generate(system: str, user: str) -> str:
         raise LLMUnavailable(f"{info['key_env']} is not set in .env")
     if not model:
         raise LLMUnavailable("LLM_MODEL is not set in .env")
+    if time.time() < _breaker["until"]:
+        raise LLMUnavailable(f"skipped after recent failure: {_breaker['reason']}")
     key, temp, max_tok, timeout = env(info["key_env"]), lc["temperature"], lc["max_tokens"], lc["timeout_s"]
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     try:
         if p == "groq":
             from groq import Groq
-            r = Groq(api_key=key, timeout=timeout).chat.completions.create(
+            r = Groq(api_key=key, timeout=timeout, max_retries=1).chat.completions.create(
                 model=model, messages=msgs, temperature=temp, max_tokens=max_tok)
             text = r.choices[0].message.content
         elif p == "openai":
             from openai import OpenAI
-            r = OpenAI(api_key=key, timeout=timeout).chat.completions.create(
+            r = OpenAI(api_key=key, timeout=timeout, max_retries=1).chat.completions.create(
                 model=model, messages=msgs, temperature=temp, max_tokens=max_tok)
             text = r.choices[0].message.content
         elif p == "anthropic":
@@ -72,6 +79,7 @@ def generate(system: str, user: str) -> str:
             text = r.choices[0].message.content
     except ImportError as e:
         raise LLMUnavailable(f"package for provider '{p}' is not installed: {e}") from e
-    except Exception as e:  # network, auth, bad model id …
+    except Exception as e:  # network, auth, bad model id, timeout …
+        _breaker.update(until=time.time() + BREAKER_SECONDS, reason=str(e)[:120])
         raise LLMUnavailable(f"{p} call failed: {e}") from e
     return _strip_reasoning(text)

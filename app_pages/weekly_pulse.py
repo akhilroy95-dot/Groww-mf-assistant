@@ -115,7 +115,7 @@ div[class*="st-key-g_md"] em{color:var(--mut)}
 [data-testid="stBaseButton-tertiary"]{background:transparent!important;border:0!important;min-height:auto!important}
 [data-testid="stTextInput"] input{background:rgba(0,0,0,.25);border-radius:14px;color:var(--ink);min-height:3rem}
 [data-testid="stFileUploaderDropzone"]{background:rgba(0,0,0,.18);border-radius:16px}
-[data-testid="stExpander"] details{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px}
+[data-testid="stExpander"] details,[data-testid="stStatusWidget"],div[data-testid="stExpander"]{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px}
 .foot{color:rgba(226,232,240,.45);font-size:.85rem;text-align:center;margin-top:36px}
 @media(max-width:640px){.sgrid{grid-template-columns:1fr 1fr}.big{font-size:2rem}.topbar{flex-wrap:wrap;gap:12px}}
 </style>""", unsafe_allow_html=True)
@@ -313,14 +313,21 @@ if ss.step == 1:
             path = SYN_CSV
         if path:
             from m5_pulse.run_pipeline import analyse
-            with st.spinner("Cleaning, clustering into themes, finding the fee confusion, writing the pulse…"):
+            import time as _t
+            t0 = _t.time()
+            ss.pulse_state = None
+            with st.status("Analysing reviews…", expanded=True) as status:
                 try:
-                    ss.pulse_state = analyse(path, weeks=ss.weeks, ratings=RATING_OPTS[ss.rating_opt])
+                    ss.pulse_state = analyse(path, weeks=ss.weeks, ratings=RATING_OPTS[ss.rating_opt],
+                                             progress=lambda m: status.write(f"{m}  ·  {int(_t.time() - t0)}s"))
                     ss.pulse_state["source_label"] = src_label
                     ss.pulse_decision = None
-                    go(2)
+                    status.update(label=f"Done in {int(_t.time() - t0)}s", state="complete")
                 except Exception as ex:
+                    status.update(label="Analysis failed", state="error")
                     st.error(f"Analysis failed: {ex}")
+            if ss.get("pulse_state") and ss.get("pulse_decision") is None and ss.step == 1:
+                go(2)
     if st.button("No data yet? Try the synthetic demo set", type="tertiary", key="demo"):
         ss.src = "demo"
         st.rerun()

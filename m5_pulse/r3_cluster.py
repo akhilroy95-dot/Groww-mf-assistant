@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -116,18 +117,29 @@ def run(reviews: list[dict], vecs: np.ndarray) -> dict:
     assert best_k <= cfg["max_themes"]
 
     themes, used, method = [], set(), "llm"
+    groups = []
     for j in range(best_k):
         idx = np.where(labels == j)[0]
-        members = [reviews[i] for i in idx]
         order = idx[np.argsort(-(vecs[idx] @ centers[j]))]  # nearest to centroid first
-        sample = [reviews[i]["review_text"][:300] for i in order[:15]]
-        name = desc = None
+        groups.append((idx, order, [reviews[i]["review_text"][:300] for i in order[:15]]))
+
+    def _label(sample):
         try:
             out = llm_json(LABEL_SYSTEM, "REVIEWS:\n" + "\n".join(f"- {t}" for t in sample))
-            name, desc = str(out["name"]).strip()[:40], str(out["description"]).strip()
+            return str(out["name"]).strip()[:40], str(out["description"]).strip()
+        except (LLMUnavailable, KeyError, TypeError):
+            return None
+
+    with ThreadPoolExecutor(max_workers=best_k) as pool:      # all theme names in one round-trip
+        llm_names = list(pool.map(_label, [g[2] for g in groups]))
+
+    for j, ((idx, order, _), got) in enumerate(zip(groups, llm_names)):
+        members = [reviews[i] for i in idx]
+        if got:
+            name, desc = got
             if name in used:
                 name = f"{name} ({j + 1})"
-        except (LLMUnavailable, KeyError, TypeError):
+        else:
             method = "keyword-fallback"
             name, desc, _ = _fallback_name(members, used)
         used.add(name)

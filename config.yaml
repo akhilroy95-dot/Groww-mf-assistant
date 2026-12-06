@@ -99,8 +99,8 @@ llm:
   # provider and model are read from .env (LLM_PROVIDER, LLM_MODEL)
   default_provider: groq
   temperature: 0.1
-  max_tokens: 300
-  timeout_s: 30
+  max_tokens: 900
+  timeout_s: 25
 
 answer:
   max_sentences: 3
@@ -127,6 +127,7 @@ reviews:
   country: in
   window_weeks: 10                      # 8–12
   max_reviews: 3000
+  max_analyse: 1200                     # newest N reviews analysed per run (keeps the free server fast)
   raw_csv: data/reviews/00_raw.csv      # written by scripts/fetch_reviews.py
   dir: data/reviews
   min_words: 4

@@ -67,6 +67,10 @@ def run(csv_path: str | Path | None = None, today: date | None = None, weeks: in
         kept.append({"review_id": r["review_id"], "date": d.isoformat(), "rating": rating, "review_text": masked,
                      "source": r.get("source", ""), "app_version": r.get("app_version", "")})
 
+    cap = cfg.get("max_analyse")
+    if cap and len(kept) > cap:
+        kept = sorted(kept, key=lambda r: r["date"], reverse=True)[:cap]
+        stats["capped_to_newest"] = cap
     out = rdir() / "01_clean.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["review_id", "date", "rating", "review_text", "source", "app_version"])

@@ -19,13 +19,20 @@ CHOICES = {"both": ["append_to_doc", "create_email_draft"], "doc": ["append_to_d
 
 
 def analyse(csv_path=None, run_date: str | None = None, weeks: int | None = None,
-            ratings: set[int] | None = None) -> dict:
+            ratings: set[int] | None = None, progress=None) -> dict:
+    say = progress or (lambda msg: None)
     run_date = run_date or date.today().isoformat()
+    say("1/6 Cleaning reviews and masking personal details")
     clean = r1_clean.run(csv_path, weeks=weeks, ratings=ratings)
+    say(f"2/6 Embedding {len(clean['reviews'])} reviews")
     vecs = r2_embed.run(clean["reviews"])
+    say("3/6 Clustering into themes and naming them")
     clusters = r3_cluster.run(clean["reviews"], vecs)
+    say("4/6 Ranking themes, picking quotes, detecting the fee confusion")
     insights = r4_insights.run(clean["reviews"], clusters, clean["stats"])
+    say("5/6 Writing the weekly pulse")
     pulse = g1_pulse.run(insights, run_date)
+    say("6/6 Writing the fee explainer from official pages")
     explainer = g2_explainer.run(insights, run_date)
     plan = approval.build_plan(insights, pulse, explainer, run_date)
     run_id = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}_{uuid.uuid4().hex[:6]}"
