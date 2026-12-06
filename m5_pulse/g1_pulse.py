@@ -50,7 +50,8 @@ def template_pulse(insights: dict, week: str) -> str:
     lines += ["", HEADINGS[1]]
     for q in insights["quotes"]:
         lines.append(f"> \"{q['text']}\" — {q['rating']}★, {q['theme']}")
-    lines += ["", HEADINGS[2],
+        lines.append("")
+    lines += [HEADINGS[2],
               f"{fee['mention_count']} reviews describe money deducted on redemption or other charges they did not expect; "
               f"this maps to **{fee_name}**. Fee confusion overlaps with the top complaint theme and drags ratings down."
               if fee["mention_count"] else "No recurring fee confusion detected this week.",

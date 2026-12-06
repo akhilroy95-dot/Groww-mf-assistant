@@ -278,7 +278,7 @@ Package `m5_pulse/` + MCP server `mcp_server/`. Settings live in `config.yaml` �
 | 20 | Approval gate | `m5_pulse/approval.py` | Plan = exact doc entry + email. The token is HMAC-signed, expires in 15 min and is bound to the SHA-256 of each payload |
 | 21 | MCP server | `mcp_server/server.py` | stdio FastMCP tools `append_to_doc`, `create_email_draft` (no send tool). Verifies the token, idempotent per run |
 | 22 | MCP client + orchestrator | `m5_pulse/mcp_client.py`, `m5_pulse/run_pipeline.py` | `outputs/notes_log.md` + `.jsonl`, `outputs/email_draft_<date>_<id>.md` + `.eml`, `runs/<run_id>.json` |
-| 23 | UI | `pages/2_Weekly_Pulse.py` | Streamlit page: tabs Step 1–3 + Approval (Approve both / doc / draft / Reject) |
+| 23 | UI | `app_pages/weekly_pulse.py` (router: `streamlit_app.py`) | 4-step flow: 01 Load (source, 4/8/12 weeks, rating filter) → 02 Insights (stats, theme donut, star split, week-by-week, quotes, fee) → 03 Pulse (word ring, pulse + explainer) → 04 Approve (name, approve both / doc / draft / reject) |
 
 **Where approval happens:**
 - UI: the **Approval & MCP actions** tab
@@ -291,7 +291,7 @@ Reject → zero tool calls, which is recorded in the run log.
 ```
 python scripts/fetch_reviews.py
 python -m m5_pulse.run_pipeline              # asks for approval
-streamlit run streamlit_app.py               # → "Weekly Pulse" page in the sidebar
+streamlit run streamlit_app.py               # → Weekly Pulse (default page)
 ```
 
 **Guardrails and edge cases (tested in `tests/test_m5_pulse.py`):**

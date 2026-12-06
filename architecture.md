@@ -533,4 +533,4 @@ flowchart LR
 - **LLM optional:** every LLM step has a validated fallback (keyword theme names, rule-based fee detection, template pulse, fact-chunk explainer bullets), so the workflow runs without an API key.
 - **MCP transport:** stdio. The client starts the server as a subprocess per approval and passes a per-session `MCP_APPROVAL_SECRET`. The server verifies an HMAC-signed token with per-action payload hashes and a 15-minute expiry.
 - **Backends:** `local` (notes_log.md/.jsonl and email_draft .md/.eml with `X-Unsent: 1`). Google Docs, Notion and Gmail are pluggable behind the same tool contract.
-- **Hosting:** Milestone 5 runs locally or on Streamlit (`pages/2_Weekly_Pulse.py`). It isn't part of the Vercel function, because it starts an MCP subprocess and writes files.
+- **Hosting:** Milestone 5 runs locally or on Streamlit (`app_pages/weekly_pulse.py`). It isn't part of the Vercel function, because it starts an MCP subprocess and writes files.

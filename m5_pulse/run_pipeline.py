@@ -18,9 +18,10 @@ CHOICES = {"both": ["append_to_doc", "create_email_draft"], "doc": ["append_to_d
            "draft": ["create_email_draft"], "reject": []}
 
 
-def analyse(csv_path=None, run_date: str | None = None) -> dict:
+def analyse(csv_path=None, run_date: str | None = None, weeks: int | None = None,
+            ratings: set[int] | None = None) -> dict:
     run_date = run_date or date.today().isoformat()
-    clean = r1_clean.run(csv_path)
+    clean = r1_clean.run(csv_path, weeks=weeks, ratings=ratings)
     vecs = r2_embed.run(clean["reviews"])
     clusters = r3_cluster.run(clean["reviews"], vecs)
     insights = r4_insights.run(clean["reviews"], clusters, clean["stats"])
@@ -29,6 +30,7 @@ def analyse(csv_path=None, run_date: str | None = None) -> dict:
     plan = approval.build_plan(insights, pulse, explainer, run_date)
     run_id = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}_{uuid.uuid4().hex[:6]}"
     return {"run_id": run_id, "run_date": run_date, "stats": clean["stats"], "clusters": clusters,
+            "reviews": clean["reviews"],
             "insights": insights, "pulse": pulse, "explainer": explainer, "plan": plan,
             "synthetic": is_synthetic(clean["stats"]["source_csv"])}
 

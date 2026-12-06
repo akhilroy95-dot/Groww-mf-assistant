@@ -16,8 +16,11 @@ def _norm(t: str) -> str:
     return re.sub(r"\W+", " ", t.lower()).strip()
 
 
-def run(csv_path: str | Path | None = None, today: date | None = None) -> dict:
+def run(csv_path: str | Path | None = None, today: date | None = None, weeks: int | None = None,
+        ratings: set[int] | None = None) -> dict:
+    """weeks: override window_weeks (e.g. 4/8/12). ratings: keep only these star values (None = all)."""
     cfg = rc()
+    weeks = weeks or cfg["window_weeks"]
     src = Path(csv_path) if csv_path else ROOT / cfg["raw_csv"]
     src = src if src.is_absolute() else ROOT / src
     if not src.exists():
@@ -32,10 +35,11 @@ def run(csv_path: str | Path | None = None, today: date | None = None) -> dict:
 
     dates = sorted(r["date"][:10] for r in rows if r.get("date"))
     end = today or (date.fromisoformat(dates[-1]) if dates else date.today())
-    start = end - timedelta(weeks=cfg["window_weeks"])
+    start = end - timedelta(weeks=weeks)
 
     kept, seen = [], set()
-    stats = {"input_rows": len(rows), "out_of_window": 0, "empty_or_short": 0, "duplicates": 0, "pii_masked": 0}
+    stats = {"input_rows": len(rows), "out_of_window": 0, "rating_filtered": 0, "empty_or_short": 0,
+             "duplicates": 0, "pii_masked": 0, "weeks": weeks, "ratings": sorted(ratings) if ratings else "all"}
     for r in rows:
         try:
             d = date.fromisoformat(r["date"][:10])
@@ -45,6 +49,9 @@ def run(csv_path: str | Path | None = None, today: date | None = None) -> dict:
             continue
         if not (start <= d <= end):
             stats["out_of_window"] += 1
+            continue
+        if ratings and rating not in ratings:
+            stats["rating_filtered"] += 1
             continue
         text = re.sub(r"\s+", " ", r.get("review_text") or "").strip()
         if len(text.split()) < cfg["min_words"]:

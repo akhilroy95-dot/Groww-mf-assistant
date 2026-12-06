@@ -86,7 +86,7 @@ Refresh the data locally (`python run_pipeline.py`), then commit and push to red
 ```bash
 python scripts/fetch_reviews.py           # real Play Store reviews, last 10 weeks → data/reviews/00_raw.csv
 python -m m5_pulse.run_pipeline           # themes → pulse → fee explainer → asks for approval → MCP actions
-streamlit run streamlit_app.py            # open the "Weekly Pulse" page in the sidebar
+streamlit run streamlit_app.py            # Weekly Pulse opens by default; FAQ Assistant is in the top menu
 ```
 - **Where MCP approval happens:**
   - UI: the *Approval & MCP actions* tab (Approve both / doc only / draft only / Reject)
